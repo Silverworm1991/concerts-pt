@@ -9,6 +9,6 @@ down:      ; docker compose down
 logs:      ; docker compose logs -f
 migrate:   ; docker compose run --rm migrate node services/migrate/dist/index.js up seed
 db-status: ; docker compose run --rm migrate node services/migrate/dist/index.js status
-db-shell:  ; docker compose exec postgres psql -U concerts -d concerts
+db-shell:  ; docker compose up -d --wait postgres && docker compose exec postgres psql -U concerts -d concerts
 # DESTROYS all local data, then rebuilds the schema from scratch.
 db-reset:  ; docker compose down -v && docker compose up --build -d
