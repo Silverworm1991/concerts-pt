@@ -55,5 +55,25 @@ services:
       rabbitmq: { condition: service_healthy }
       migrate:  { condition: service_completed_successfully }
 
+  # Decides when each source is collected, and offers a manual trigger:
+  #   curl -X POST localhost:3001/v1/trigger/demo
+  scheduler:
+    <<: *service
+    build: { context: ., args: { SERVICE: scheduler } }
+    ports: ["3001:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      migrate:  { condition: service_completed_successfully }
+
+  # Stand-in collector for the fake 'demo' source. Real collectors arrive in Epic 4.
+  collector-stub:
+    <<: *service
+    build: { context: ., args: { SERVICE: collector-stub } }
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      migrate:  { condition: service_completed_successfully }
+
 volumes:
   pgdata:

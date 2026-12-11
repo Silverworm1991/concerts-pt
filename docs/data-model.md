@@ -49,3 +49,9 @@ bug, fix it and reprocess the stored payloads; no need to scrape again.
 - An advisory lock prevents two migrate runs from colliding.
 - Seeds (`services/migrate/seeds/`) are idempotent and run on every start.
 - Seed coordinates are approximate and get refined by the geocoder in Epic 5.
+
+## Scheduling tables (migration 004)
+
+- `sources.collect_interval_minutes`, `next_collect_at`, `last_collect_requested_at`: per-source schedule.
+- `collect_runs`: one row per collection attempt (`requested -> running -> succeeded | failed`), with attempts, item counts and error. This is the audit trail for ingestion.
+- Real sources are seeded `enabled = false` until their collector exists (Epic 4).

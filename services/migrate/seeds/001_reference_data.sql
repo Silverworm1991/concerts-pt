@@ -2,13 +2,16 @@
 -- Coordinates are approximate (city centres / venue entrances) and will be
 -- refined by the geocoding service in Epic 5.
 
-INSERT INTO sources (id, name, kind, base_url) VALUES
-  ('ticketline',   'Ticketline',        'scraper', 'https://ticketline.sapo.pt'),
-  ('blueticket',   'Blueticket',        'scraper', 'https://www.blueticket.pt'),
-  ('bol',          'Bilheteira Online', 'scraper', 'https://www.bol.pt'),
-  ('ticketmaster', 'Ticketmaster',      'api',     'https://app.ticketmaster.com'),
-  ('eventbrite',   'Eventbrite',        'api',     'https://www.eventbriteapi.com'),
-  ('bandsintown',  'Bandsintown',       'api',     'https://rest.bandsintown.com')
+-- Real sources start disabled: they are enabled when their collector exists (Epic 4).
+-- 'demo' produces fake listings for developing the pipeline; trigger it manually.
+INSERT INTO sources (id, name, kind, base_url, enabled) VALUES
+  ('ticketline',   'Ticketline',        'scraper', 'https://ticketline.sapo.pt',     false),
+  ('blueticket',   'Blueticket',        'scraper', 'https://www.blueticket.pt',      false),
+  ('bol',          'Bilheteira Online', 'scraper', 'https://www.bol.pt',             false),
+  ('ticketmaster', 'Ticketmaster',      'api',     'https://app.ticketmaster.com',   false),
+  ('eventbrite',   'Eventbrite',        'api',     'https://www.eventbriteapi.com',  false),
+  ('bandsintown',  'Bandsintown',       'api',     'https://rest.bandsintown.com',   false),
+  ('demo',         'Demo (fake data)',  'manual',  NULL,                             false)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO cities (name, region, latitude, longitude, timezone) VALUES
